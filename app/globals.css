@@ -131,3 +131,19 @@
     @apply font-sans;
   }
 }
+
+.hero-swiper {
+  --swiper-theme-color: var(--primary);
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.6;
+  --swiper-navigation-color: #ffffff;
+  --swiper-navigation-size: 24px;
+}
+
+@media (max-width: 767px) {
+
+  .hero-swiper .swiper-button-prev,
+  .hero-swiper .swiper-button-next {
+    display: none;
+  }
+}
