@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+
 const nextConfig: NextConfig = {
     images: {
         remotePatterns: [
@@ -8,6 +10,9 @@ const nextConfig: NextConfig = {
             { protocol: "https", hostname: "i.postimg.cc" },
             { protocol: "https", hostname: "lh3.googleusercontent.com" },
         ],
+    },
+    async rewrites() {
+        return [{ source: "/backend/:path*", destination: `${API_URL}/:path*` }];
     },
 };
 
