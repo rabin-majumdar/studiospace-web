@@ -147,3 +147,11 @@
     display: none;
   }
 }
+
+.gallery-swiper {
+  --swiper-theme-color: var(--primary);
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.7;
+  --swiper-navigation-color: #ffffff;
+  --swiper-navigation-size: 22px;
+}
