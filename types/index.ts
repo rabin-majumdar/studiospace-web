@@ -38,3 +38,28 @@ export interface StudiosResponse {
     data: Studio[];
     meta: { total: number; page: number; limit: number; totalPages: number };
 }
+
+export type BookingStatus = "Pending" | "Confirmed" | "Completed" | "Cancelled";
+
+export interface Booking {
+    _id: string;
+    studioId: string;
+    studioTitle: string;
+    studioImage: string;
+    studioLocation: string;
+    hostEmail: string;
+    bookerEmail: string;
+    bookerName: string;
+    date: string;
+    startTime: string;
+    endTime: string;
+    hours: number;
+    hourlyRate: number;
+    totalPrice: number;
+    securityDeposit: number;
+    guests: number;
+    note?: string;
+    status: BookingStatus;
+    createdAt: string;
+    updatedAt: string;
+}
