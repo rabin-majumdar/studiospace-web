@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CalendarCheck, ShieldCheck, Users } from "lucide-react";
 import { toast } from "sonner";
+import { BookingModal } from "@/components/booking/booking-modal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import type { Studio } from "@/types";
@@ -12,6 +14,7 @@ export function BookingPanel({ studio }: { studio: Studio }) {
     const router = useRouter();
     const pathname = usePathname();
     const { user, isPending } = useAuthUser();
+    const [open, setOpen] = useState(false);
     const isOwner = user?.email === studio.ownerEmail;
 
     const handleBook = () => {
@@ -20,8 +23,7 @@ export function BookingPanel({ studio }: { studio: Studio }) {
             router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
             return;
         }
-
-        toast.info("The booking form is added in the next step.");
+        setOpen(true);
     };
 
     return (
@@ -63,6 +65,8 @@ export function BookingPanel({ studio }: { studio: Studio }) {
             <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
                 Your request stays Pending until the host confirms it.
             </p>
+
+            {!isOwner && <BookingModal studio={studio} open={open} onOpenChange={setOpen} />}
         </div>
     );
 }
