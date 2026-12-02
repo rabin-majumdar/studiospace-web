@@ -4,8 +4,11 @@
 
 Creators, filmmakers, photographers, podcasters and musicians can discover studios, check live availability and book hours. Studio owners can list their spaces and manage booking requests from one dashboard.
 
-**Live site:** 
-**Server repository:** 
+## Live Links
+
+- Live Website: 
+- Client Repository: https://github.com/rabin-majumdar/studiospace-web
+- Server Repository: https://github.com/rabin-majumdar/studiospace-api
 
 ## Features
 
@@ -34,7 +37,7 @@ Creators, filmmakers, photographers, podcasters and musicians can discover studi
 | Authentication | BetterAuth (MongoDB adapter, Google provider), JWT cookie session for the API |
 | Back end | Express, TypeScript, MongoDB (see the server repository) |
 | Notifications and uploads | Sonner, imgbb |
-| Hosting | Vercel (client), Render (server), MongoDB Atlas |
+| Hosting | Vercel (client and API), MongoDB Atlas |
 
 ## Examiner test credentials
 
@@ -47,7 +50,6 @@ Register these two accounts on the live site once, then use them to test every f
 
 Suggested walkthrough: log in as the Host and list a studio, log in as the Creator in a second browser and book it twice with overlapping hours, then confirm the first request from the Host dashboard and watch the second one get rejected.
 
-> The API runs on a free Render instance that sleeps when idle. The first request after a quiet period can take up to a minute.
 
 ## Run it locally
 
