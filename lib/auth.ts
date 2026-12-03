@@ -1,15 +1,23 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { attachDatabasePool } from "@vercel/functions";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) throw new Error("Missing environment variable: MONGODB_URI");
 
-const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
-const client = globalForMongo.mongoClient ?? new MongoClient(uri);
-if (process.env.NODE_ENV !== "production") globalForMongo.mongoClient = client;
+const globalForMongo = globalThis as unknown as { studiospaceMongo?: MongoClient };
 
-const db = client.db(process.env.MONGODB_DB_NAME || "studioSpace-db");
+if (!globalForMongo.studiospaceMongo) {
+    const client = new MongoClient(uri, {
+        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 10000,
+    });
+    if (process.env.VERCEL) attachDatabasePool(client);
+    globalForMongo.studiospaceMongo = client;
+}
+
+const db = globalForMongo.studiospaceMongo.db(process.env.MONGODB_DB_NAME || "studioSpace-db");
 
 export const auth = betterAuth({
     database: mongodbAdapter(db),
