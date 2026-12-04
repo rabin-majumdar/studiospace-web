@@ -12,8 +12,23 @@ if (!globalForMongo.studiospaceMongo) {
     const client = new MongoClient(uri, {
         maxPoolSize: 10,
         serverSelectionTimeoutMS: 10000,
+        connectTimeoutMS: 10000,
     });
+
     if (process.env.VERCEL) attachDatabasePool(client);
+
+    let resetting = false;
+    client.on("topologyClosed", () => {
+        if (resetting) return;
+        resetting = true;
+        client
+            .close()
+            .catch(() => undefined)
+            .finally(() => {
+                resetting = false;
+            });
+    });
+
     globalForMongo.studiospaceMongo = client;
 }
 
